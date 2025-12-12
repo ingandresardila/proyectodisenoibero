@@ -19,7 +19,17 @@ app.get("/", (req, res) => {
     res.send("🐾 Bienvenido a la Tienda de Mascotas — Tu mejor amigo merece lo mejor 🐶🐱");
 });
 
-app.listen(3000, () => {
+ app.listen(3000, () => {
     console.log(`Server is running on http://localhost:3000`);
 });
 
+app.get('/contactenos', (req, res) => {
+  res.render('form');
+});
+app.get("/home", (req, res) => res.render("home"));
+app.get("/portafolio", (req, res) => res.render("portafolio"));
+app.get("/contact", (req, res) => res.render("contact"));
+
+app.listen(PORT, () => {
+  console.log('Server is running on http://localhost:${PORT}');
+});
